@@ -118,6 +118,15 @@ namespace Microsoft.Azure.Commands.RecoveryServices.SiteRecovery
         [ValidateNotNull]
         public string[] TfoLBBackendAddressPoolId { get; set; }
 
+        /// <summary>
+        ///     Gets or sets the IP version (IPv4 or IPv6) of the IP config.
+        /// </summary>
+        [Parameter(ParameterSetName = ASRParameterSets.AzureToAzure,
+            Mandatory = false,
+            HelpMessage = "Specifies the IP version (IPv4 or IPv6) of the IP config.")]
+        [ValidateNotNullOrEmpty]
+        public string IpVersion { get; set; }
+
         #endregion Parameters
 
         /// <summary>
@@ -157,7 +166,8 @@ namespace Microsoft.Azure.Commands.RecoveryServices.SiteRecovery
                         TfoSubnetName = this.TfoSubnetName,
                         TfoStaticIPAddress = this.TfoStaticIPAddress,
                         TfoPublicIPAddressId = this.TfoPublicIPAddressId,
-                        TfoLBBackendAddressPoolIds = this.TfoLBBackendAddressPoolId?.ToList()
+                        TfoLBBackendAddressPoolIds = this.TfoLBBackendAddressPoolId?.ToList(),
+                        IpVersion = this.IpVersion
                     };
 
                     break;

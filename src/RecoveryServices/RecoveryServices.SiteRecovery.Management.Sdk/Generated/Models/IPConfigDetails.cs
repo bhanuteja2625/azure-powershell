@@ -65,7 +65,10 @@ namespace Microsoft.Azure.Management.RecoveryServices.SiteRecovery.Models
 
         /// <param name="tfoLbBackendAddressPoolIds">
         /// </param>
-        public IPConfigDetails(string name = default(string), bool? isPrimary = default(bool?), string subnetName = default(string), string staticIPAddress = default(string), string ipAddressType = default(string), bool? isSeletedForFailover = default(bool?), string recoverySubnetName = default(string), string recoveryStaticIPAddress = default(string), string recoveryIPAddressType = default(string), string recoveryPublicIPAddressId = default(string), System.Collections.Generic.IList<string> recoveryLbBackendAddressPoolIds = default(System.Collections.Generic.IList<string>), string tfoSubnetName = default(string), string tfoStaticIPAddress = default(string), string tfoPublicIPAddressId = default(string), System.Collections.Generic.IList<string> tfoLbBackendAddressPoolIds = default(System.Collections.Generic.IList<string>))
+
+        /// <param name="ipVersion">
+        /// </param>
+        public IPConfigDetails(string name = default(string), bool? isPrimary = default(bool?), string subnetName = default(string), string staticIPAddress = default(string), string ipAddressType = default(string), bool? isSeletedForFailover = default(bool?), string recoverySubnetName = default(string), string recoveryStaticIPAddress = default(string), string recoveryIPAddressType = default(string), string recoveryPublicIPAddressId = default(string), System.Collections.Generic.IList<string> recoveryLbBackendAddressPoolIds = default(System.Collections.Generic.IList<string>), string tfoSubnetName = default(string), string tfoStaticIPAddress = default(string), string tfoPublicIPAddressId = default(string), System.Collections.Generic.IList<string> tfoLbBackendAddressPoolIds = default(System.Collections.Generic.IList<string>), string ipVersion = default(string))
 
         {
             this.Name = name;
@@ -83,6 +86,7 @@ namespace Microsoft.Azure.Management.RecoveryServices.SiteRecovery.Models
             this.TfoStaticIPAddress = tfoStaticIPAddress;
             this.TfoPublicIPAddressId = tfoPublicIPAddressId;
             this.TfoLbBackendAddressPoolIds = tfoLbBackendAddressPoolIds;
+            this.IpVersion = ipVersion;
             CustomInit();
         }
 
@@ -181,5 +185,11 @@ namespace Microsoft.Azure.Management.RecoveryServices.SiteRecovery.Models
         /// </summary>
         [Newtonsoft.Json.JsonProperty(PropertyName = "tfoLBBackendAddressPoolIds")]
         public System.Collections.Generic.IList<string> TfoLbBackendAddressPoolIds {get; set; }
+
+        /// <summary>
+        /// Gets or sets the IP version (IPv4 or IPv6) of the IP configuration.
+        /// </summary>
+        [Newtonsoft.Json.JsonProperty(PropertyName = "ipVersion")]
+        public string IpVersion {get; set; }
     }
 }

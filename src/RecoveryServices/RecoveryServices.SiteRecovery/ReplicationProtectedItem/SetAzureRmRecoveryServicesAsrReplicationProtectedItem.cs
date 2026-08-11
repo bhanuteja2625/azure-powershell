@@ -1000,7 +1000,8 @@ namespace Microsoft.Azure.Commands.RecoveryServices.SiteRecovery
                                 TfoSubnetName = ip.TfoSubnetName,
                                 TfoStaticIPAddress = ip.TfoStaticIPAddress,
                                 TfoPublicIPAddressId = ip.TfoPublicIPAddressId,
-                                TfoLbBackendAddressPoolIds = ip.TfoLBBackendAddressPoolIds
+                                TfoLbBackendAddressPoolIds = ip.TfoLBBackendAddressPoolIds,
+                                IpVersion = ip.IpVersion
                             }).ToList() ?? null;
                         vMNicInputDetails.TfoNicName = nic.TfoNicName;
                         vMNicInputDetails.TfoNicResourceGroupName = nic.TfoNicResourceGroupName;
@@ -1037,7 +1038,8 @@ namespace Microsoft.Azure.Commands.RecoveryServices.SiteRecovery
                             RecoverySubnetName = this.RecoveryNicSubnetName,
                             RecoveryStaticIPAddress = this.RecoveryNicStaticIPAddress,
                             RecoveryPublicIPAddressId = this.RecoveryPublicIPAddressId,
-                            RecoveryLbBackendAddressPoolIds = this.RecoveryLBBackendAddressPoolId?.ToList()
+                            RecoveryLbBackendAddressPoolIds = this.RecoveryLBBackendAddressPoolId?.ToList(),
+                            IpVersion = dbIpConfig?.IpVersion
                         };
                         vMNicInputDetails.IPConfigs = new List<IPConfigInputDetails>() { ipConfig };
                         vMNicInputDetails.SelectionType =
@@ -1072,7 +1074,8 @@ namespace Microsoft.Azure.Commands.RecoveryServices.SiteRecovery
                                 RecoverySubnetName = ip.RecoverySubnetName,
                                 RecoveryStaticIPAddress = ip.RecoveryStaticIPAddress,
                                 RecoveryPublicIPAddressId = ip.RecoveryPublicIPAddressId,
-                                RecoveryLbBackendAddressPoolIds = ip.RecoveryLbBackendAddressPoolIds
+                                RecoveryLbBackendAddressPoolIds = ip.RecoveryLbBackendAddressPoolIds,
+                                IpVersion = ip.IpVersion
                             })?.ToList();
                         vMNicInputDetails.EnableAcceleratedNetworkingOnRecovery = nDetails.EnableAcceleratedNetworkingOnRecovery;
                         vMNicInputDetails.RecoveryNetworkSecurityGroupId =

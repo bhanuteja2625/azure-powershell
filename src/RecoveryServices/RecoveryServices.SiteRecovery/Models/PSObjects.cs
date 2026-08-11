@@ -2685,6 +2685,12 @@ namespace Microsoft.Azure.Commands.RecoveryServices.SiteRecovery
         /// </summary>
         [DataMember]
         public IList<string> TfoLBBackendAddressPoolIds { get; set; }
+
+        /// <summary>
+        ///     Gets or sets the IP version (IPv4 or IPv6) of the IP config.
+        /// </summary>
+        [DataMember]
+        public string IpVersion { get; set; }
     }
 
     /// <summary>

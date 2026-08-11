@@ -372,6 +372,11 @@ namespace Microsoft.Azure.Commands.RecoveryServices.SiteRecovery
                 {
                     ipConfig.TfoLBBackendAddressPoolIds = vmNicIPConfig.TfoLbBackendAddressPoolIds;
                 }
+
+                if (string.IsNullOrEmpty(ipConfig.IpVersion))
+                {
+                    ipConfig.IpVersion = vmNicIPConfig.IpVersion;
+                }
             }
 
             if (isTfoNetworkRequired && string.IsNullOrEmpty(this.TfoVMNetworkId))
@@ -403,7 +408,8 @@ namespace Microsoft.Azure.Commands.RecoveryServices.SiteRecovery
                 TfoSubnetName = ipConfig.TfoSubnetName,
                 TfoStaticIPAddress = ipConfig.TfoStaticIPAddress,
                 TfoPublicIPAddressId = ipConfig.TfoPublicIPAddressId,
-                TfoLBBackendAddressPoolIds = ipConfig.TfoLbBackendAddressPoolIds
+                TfoLBBackendAddressPoolIds = ipConfig.TfoLbBackendAddressPoolIds,
+                IpVersion = ipConfig.IpVersion
             };
         }
     }
